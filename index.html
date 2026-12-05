@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>통합사회 경제 기출 모음</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;800&display=swap">
+<style>
+/* VOICE: 시험 직전 차분하고 정확한 문제지
+   IDEA: OMR 답안지, 문제를 풀면 카드의 칸이 채워진다
+   PICTURE: 상단의 OMR 카드(25문항 x 5칸), 누르면 그 문항으로 이동
+   COLOUR and TYPE: 흰 종이, OMR 마젠타 인쇄색, 검은 사인펜 / Noto Serif KR + IBM Plex Sans KR
+   LAYOUT: 머리 띠(제목 + OMR), 단원 탭, 문제지 한 단 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16111a);--ink:light-dark(#18161c,#f2edf1);--mute:light-dark(#5d5862,#b6adb6);--omr:light-dark(#c92d63,#ff7fa9);--field:light-dark(#fdeaf1,#2a1b24);--line:light-dark(#e9c3d1,#4a3040);--ok:light-dark(#0f7a4f,#5fd8a0);--no:light-dark(#c4331f,#ff8a73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--field);border-bottom:2px solid var(--omr)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+h1{font:800 clamp(30px,5vw,48px)/1.08 "Noto Serif KR",serif;margin:0 0 12px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 16px;max-width:36em}
+.score{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
+.score b{font:800 clamp(36px,6vw,56px)/1 "Noto Serif KR",serif;color:var(--omr)}
+.score span{color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.card{background:var(--bg);border:2px solid var(--omr);border-radius:6px;padding:12px 14px 14px}
+.card h2{margin:0 0 8px;font:700 14px/1.2 "IBM Plex Sans KR";color:var(--omr);display:flex;justify-content:space-between}
+.omr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.row{display:grid;grid-template-columns:2.2em repeat(5,1fr);align-items:center;gap:4px;padding:3px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit;width:100%;text-align:left;min-height:30px}
+.row:hover{background:var(--field)}
+.row .n{font:700 13px/1 "IBM Plex Sans KR";color:var(--omr)}
+.bub{width:15px;height:21px;border:1.5px solid var(--omr);border-radius:50%;justify-self:center;font-size:10px;line-height:18px;text-align:center;color:var(--omr)}
+.bub.f{background:var(--ink);border-color:var(--ink);color:transparent}
+.bub.r{box-shadow:0 0 0 3px var(--ok)}
+@media(max-width:760px){.top .wrap{grid-template-columns:1fr}}
+@media(max-width:420px){.omr{gap:0 10px}.bub{width:13px;height:18px;line-height:15px}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>통합사회 경제<br>기출 유형 모음</h1>
+      <p class="lead">합리적 선택, 시장 실패, 국민 경제 순환, 국제 무역. 학습지 63~65쪽 개념과 107~114쪽 문제 유형을 소단원별로 묶었습니다. 답을 누르면 바로 채점되고 해설이 열립니다.</p>
+      <div class="score"><b id="sc">0 / 25</b><span id="sc2">아직 푼 문항이 없어요</span></div>
+      <p class="note">기출 유형을 바탕으로 새로 만든 연습 문항입니다. 실제 시험 문항을 그대로 옮긴 것은 아닙니다.</p>
+    </div>
+    <div class="card" aria-label="OMR 답안지">
+      <h2><span>OMR 답안지</span><span>칸을 누르면 해당 문항으로</span></h2>
+      <div class="omr" id="omr"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:none}
+.tab{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:600 15px "IBM Plex Sans KR";cursor:pointer}
+.tab[aria-pressed=true]{background:var(--omr);border-color:var(--omr);color:#fff}
+.tab small{font-weight:400;opacity:.8;margin-left:4px}
+.tab:focus-visible,.opt:focus-visible,.row:focus-visible,.btn:focus-visible{outline:3px solid var(--omr);outline-offset:2px}
+</style>
+<nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+
+<style>
+main .wrap{max-width:760px}
+.sec{font:800 clamp(24px,4vw,32px)/1.1 "Noto Serif KR",serif;margin:36px 0 6px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.sec:first-child{margin-top:0}
+.secnote{color:var(--mute);font-size:15px;margin:0 0 8px}
+.q{padding:24px 0;border-bottom:1px dashed var(--line);scroll-margin-top:80px}
+.stem{font:600 17px/1.6 "Noto Serif KR",serif;display:flex;gap:10px}
+.stem .no{flex:none;font-weight:800;color:var(--omr)}
+.box{border:1.5px solid var(--ink);padding:14px 16px;margin:14px 0;font:15.5px/1.7 "Noto Serif KR",serif}
+.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.box table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px}
+.box th,.box td{border:1px solid var(--mute);padding:6px 8px;text-align:center}
+.box th{background:var(--field);font-weight:600}
+.box svg{display:block;width:100%;max-width:360px;margin:10px auto;height:auto}
+.box svg text{font-family:"IBM Plex Sans KR",sans-serif;fill:var(--ink)}
+.bogi{border:1px solid var(--mute);padding:10px 14px;margin-top:12px}
+.bogi div{padding-left:1.6em;text-indent:-1.6em}
+.flow{display:grid;gap:10px;margin:8px 0}
+.fl{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:14px}
+.fl .c{width:34px;height:34px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:700}
+.fl .m{border:1.5px solid var(--ink);padding:6px 10px;text-align:center}
+.fl .y{font-size:12px;color:var(--mute);text-align:center}
+.unit{text-align:right;font-size:13px;color:var(--mute)}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;min-height:44px;padding:10px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Noto Serif KR",serif;cursor:pointer}
+.opt b{flex:none;font-family:"IBM Plex Sans KR";color:var(--omr)}
+.opt:hover{border-color:var(--omr)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--bg))}
+.opt[disabled]{cursor:default}
+.exp{margin-top:14px;padding:14px 16px;background:var(--field);border-left:4px solid var(--omr);font-size:15px}
+.exp h4{margin:0 0 6px;font-size:16px}
+.exp .g{color:var(--ok)}.exp .x{color:var(--no)}
+.exp p{margin:6px 0}
+.btn{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);font:600 14px "IBM Plex Sans KR";cursor:pointer;margin-top:10px}
+.foot{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 0}
+</style>
+<main class="band"><div class="wrap" id="list"></div>
+  <div class="wrap foot"><button class="btn" id="reset">기록 모두 지우기</button></div>
+</main>
+
+<script>
+{
+const SEC=['합리적 선택','시장 실패','국민 경제 순환','국제 분업과 비교 우위','교역 이익과 기회비용 변화','무역 정책'];
+const SECN=['명시적 비용, 암묵적 비용, 매몰 비용, 기회비용, 순편익','외부 효과(외부 경제, 외부 불경제), 공공재와 무임승차, 독과점','경제 주체와 시장, 실물과 화폐의 흐름','국제 분업, 절대 우위론(애덤 스미스)과 비교 우위론(리카도), 생산비와 기회비용, 교역 조건','생산 가능 곡선, 특화와 교역 이익, 생산 측면과 소비 측면의 기회비용 변화','자유 무역의 효과와 한계, 관세의 효과'];
+const CB=['ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄴ, ㄹ','ㄷ, ㄹ'];
+const bogi=a=>'<div class="bogi"><div>&lt;보기&gt;</div>'+a.map((x,i)=>'<div>'+'ㄱㄴㄷㄹ'[i]+'. '+x+'</div>').join('')+'</div>';
+const T=(h,r)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(R=>'<tr>'+R.map((x,i)=>i?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')+'</table>';
+const AR='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>';
+
+const G_ext=`<svg viewBox="0 0 320 260" style="color:var(--ink)" role="img" aria-label="소비 측면 외부 효과 그래프">${AR}
+<path d="M40 230V20M40 230H305" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<text x="46" y="22" font-size="12">가격</text><text x="270" y="250" font-size="12">수량</text><text x="30" y="246" font-size="12">0</text>
+<path d="M60 210L280 40" stroke="currentColor" stroke-width="2"/><text x="284" y="40" font-size="13">S</text>
+<path d="M50 90L270 220" stroke="currentColor" stroke-width="2"/><text x="272" y="232" font-size="13">D1</text>
+<path d="M50 40L290 170" stroke="currentColor" stroke-width="2"/><text x="292" y="168" font-size="13">D2</text>
+<path d="M144 139V230M185 113V230" stroke="currentColor" stroke-dasharray="4 3"/>
+<circle cx="144" cy="139" r="3.5" fill="currentColor"/><circle cx="185" cy="113" r="3.5" fill="currentColor"/>
+<text x="136" y="248" font-size="12">Q1</text><text x="177" y="248" font-size="12">Q2</text></svg>`;
+
+const gx=q=>40+q*1.6, gy=p=>240-p*1.6;
+let grid='';for(let v=20;v<=100;v+=20){grid+=`<path d="M${gx(v)} 240V${gy(120)}M40 ${gy(v)}H${gx(120)}" stroke="var(--line)"/><text x="${gx(v)-8}" y="256" font-size="11">${v}</text><text x="12" y="${gy(v)+4}" font-size="11">${v}</text>`;}
+const G_tax=`<svg viewBox="0 0 320 280" style="color:var(--ink)" role="img" aria-label="X재 시장 그래프">${AR}
+${grid}<path d="M40 240V30M40 240H300" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<text x="6" y="${gy(120)+4}" font-size="11">120</text><text x="46" y="32" font-size="11">가격(달러)</text><text x="250" y="272" font-size="11">수량(개)</text>
+<path d="M${gx(0)} ${gy(120)}L${gx(120)} ${gy(0)}" stroke="currentColor" stroke-width="2"/><text x="${gx(112)}" y="${gy(16)}" font-size="13">D</text>
+<path d="M${gx(0)} ${gy(0)}L${gx(110)} ${gy(110)}" stroke="currentColor" stroke-width="2"/><text x="${gx(110)+4}" y="${gy(110)}" font-size="13">S</text>
+<circle cx="${gx(60)}" cy="${gy(60)}" r="4" fill="currentColor"/><text x="${gx(60)-4}" y="${gy(60)-9}" font-size="13">E</text></svg>`;
+
+const G_flow=`<svg viewBox="0 0 340 230" style="color:var(--ink)" role="img" aria-label="경제 순환 그림">${AR}
+<circle cx="45" cy="115" r="32" fill="none" stroke="currentColor" stroke-width="2"/><text x="37" y="122" font-size="22" font-weight="700">A</text>
+<circle cx="295" cy="115" r="32" fill="none" stroke="currentColor" stroke-width="2"/><text x="287" y="122" font-size="22" font-weight="700">B</text>
+<rect x="115" y="18" width="110" height="38" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="135" y="43" font-size="17" font-weight="700">(가) 시장</text>
+<rect x="115" y="174" width="110" height="38" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="135" y="199" font-size="17" font-weight="700">(나) 시장</text>
+<path d="M45 83V37H113" fill="none" stroke="currentColor" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M225 37H295V81" fill="none" stroke="currentColor" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M295 147V193H227" fill="none" stroke="currentColor" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M115 193H45V149" fill="none" stroke="currentColor" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="70" y="214" font-size="15">㉠</text></svg>`;
+
+const px=q=>40+q*4, py=p=>220-p*3;
+const G_ppf=`<svg viewBox="0 0 300 250" style="color:var(--ink)" role="img" aria-label="갑국 생산 가능 곡선">${AR}
+<path d="M40 220V20M40 220H285" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<text x="46" y="22" font-size="12">Y재(개)</text><text x="235" y="242" font-size="12">X재(개)</text><text x="28" y="236" font-size="12">0</text>
+<path d="M${px(0)} ${py(60)}L${px(30)} ${py(0)}" stroke="currentColor" stroke-width="2"/>
+<path d="M40 ${py(30)}H${px(20)}V220" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+<circle cx="${px(20)}" cy="${py(30)}" r="4.5" fill="currentColor"/><text x="${px(20)+6}" y="${py(30)-6}" font-size="14" font-weight="700">A</text>
+<text x="14" y="${py(60)+4}" font-size="12">60</text><text x="14" y="${py(30)+4}" font-size="12">30</text>
+<text x="${px(20)-8}" y="236" font-size="12">20</text><text x="${px(30)-6}" y="236" font-size="12">30</text></svg>`;
+
+const tx=q=>44+q*1.9, ty=p=>230-p*1.9;
+const G_tar=`<svg viewBox="0 0 330 260" style="color:var(--ink)" role="img" aria-label="갑국 X재 시장 그래프">${AR}
+<path d="M44 230V22M44 230H318" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<text x="50" y="24" font-size="11">가격(달러)</text><text x="268" y="252" font-size="11">수량(만 개)</text><text x="32" y="246" font-size="11">0</text>
+<path d="M${tx(0)} ${ty(100)}L${tx(100)} ${ty(0)}" stroke="currentColor" stroke-width="2"/><text x="${tx(84)}" y="${ty(6)}" font-size="12">국내 수요</text>
+<path d="M${tx(0)} ${ty(0)}L${tx(95)} ${ty(95)}" stroke="currentColor" stroke-width="2"/><text x="${tx(78)}" y="${ty(100)}" font-size="12">국내 공급</text>
+<path d="M44 ${ty(20)}H${tx(104)}" stroke="var(--omr)" stroke-width="2"/><text x="${tx(86)}" y="${ty(20)-5}" font-size="11" style="fill:var(--omr)">국제 가격</text>
+<path d="M44 ${ty(30)}H${tx(70)}M44 ${ty(50)}H${tx(50)}M${tx(20)} ${ty(20)}V230M${tx(30)} ${ty(30)}V230M${tx(50)} ${ty(50)}V230M${tx(70)} ${ty(30)}V230M${tx(80)} ${ty(20)}V230" stroke="currentColor" stroke-dasharray="3 3" fill="none"/>
+${[100,50,30,20].map(v=>`<text x="${v>99?14:20}" y="${ty(v)+(v==20?8:v==30?-1:4)}" font-size="11">${v}</text>`).join('')}
+${[20,30,50,70,80].map(v=>`<text x="${tx(v)-6}" y="246" font-size="11">${v}</text>`).join('')}</svg>`;
+
+const bx=q=>40+q*8, by=p=>210-p*4;
+const G_pb=`<svg viewBox="0 0 280 240" style="color:var(--ink)" role="img" aria-label="생산 가능 곡선과 A, B, C점">${AR}
+<path d="M40 210V20M40 210H265" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<text x="46" y="22" font-size="12">Y재(개)</text><text x="215" y="232" font-size="12">X재(개)</text><text x="28" y="226" font-size="12">0</text>
+<path d="M${bx(0)} ${by(40)}L${bx(20)} ${by(0)}" stroke="currentColor" stroke-width="2"/>
+${[[5,10,'A'],[10,20,'B'],[15,30,'C']].map(([q,p,n])=>`<path d="M40 ${by(p)}H${bx(q)}V210" fill="none" stroke="currentColor" stroke-dasharray="3 3"/><circle cx="${bx(q)}" cy="${by(p)}" r="4.5" fill="currentColor"/><text x="${bx(q)+7}" y="${by(p)-6}" font-size="14" font-weight="700">${n}</text><text x="${bx(q)-6}" y="226" font-size="11">${q}</text><text x="16" y="${by(p)+4}" font-size="11">${p}</text>`).join('')}
+<text x="16" y="${by(40)+4}" font-size="11">40</text><text x="${bx(20)-6}" y="226" font-size="11">20</text></svg>`;
+
+const Q=[
+{s:0,t:'다음 자료에 대한 옳은 분석만을 &lt;보기&gt;에서 고른 것은?',
+f:'<p>갑은 A~C재 중 하나를 선택하려 한다. 표는 각 재화의 가격과 선택에 따른 갑의 편익이다. 단, 제시된 자료 외의 조건은 고려하지 않는다.</p>'+T(['재화','가격(만 원)','편익(만 원)'],[['A재',5,9],['B재',7,10],['C재',6,11]])+bogi(['A재 선택의 암묵적 비용은 5만 원이다.','C재 선택의 순편익은 음(−)의 값이다.','A재 선택과 C재 선택의 기회비용은 같다.','C재 가격이 3만 원 오르면 B재를 선택하는 것이 합리적이다.']),
+o:CB,a:2,e:'<p>편익에서 가격을 뺀 값은 A 4, B 3, C 5(만 원)입니다. 암묵적 비용은 포기한 대안 중 이 값이 가장 큰 것이므로 A 5, B 5, C 4이고, 기회비용(가격 + 암묵적 비용)은 A 10, B 12, C 10입니다. 순편익(편익 − 기회비용)은 A −1, B −2, C 1이므로 C재가 합리적 선택입니다.</p><p>ㄱ 옳음. ㄴ C재 순편익은 1만 원으로 양수. ㄷ 옳음(둘 다 10만 원). ㄹ C재 가격이 9만 원이면 C의 (편익 − 가격)은 2가 되어 A재(4)가 합리적 선택이 됩니다.</p>'},
+{s:0,t:'다음 사례에 대한 설명으로 옳은 것은?',
+f:'<p>갑은 환불이 불가능한 콘서트 티켓을 5만 원에 미리 구매해 두었다. 공연 당일, 친구가 일당 6만 원짜리 아르바이트를 대신해 줄 수 있느냐고 부탁하였다. 갑이 콘서트를 관람할 때 얻는 편익은 10만 원이며, 아르바이트로 얻는 편익은 일당뿐이다. 갑은 두 대안 중 하나만 선택할 수 있다.</p>',
+o:['티켓 구매 비용 5만 원은 콘서트 관람 선택의 기회비용에 포함된다.','콘서트 관람 선택의 기회비용은 6만 원이다.','아르바이트 선택의 순편익은 양(+)의 값이다.','아르바이트 일당이 9만 원이라면 갑은 아르바이트를 선택하는 것이 합리적이다.','콘서트 관람의 편익이 7만 원이라면 갑은 아르바이트를 선택하는 것이 합리적이다.'],a:2,
+e:'<p>티켓값 5만 원은 어떤 선택을 해도 돌려받을 수 없는 매몰 비용이라 판단에서 빼야 합니다. 콘서트 관람의 기회비용은 포기한 일당 6만 원, 순편익은 10 − 6 = 4만 원. 아르바이트의 기회비용은 포기한 관람 편익 10만 원, 순편익은 6 − 10 = −4만 원입니다.</p><p>일당 9만 원이어도 관람 편익 10만 원보다 작고, 관람 편익이 7만 원이어도 일당 6만 원보다 크므로 4와 5는 모두 콘서트가 여전히 합리적입니다.</p>'},
+{s:0,t:'다음 자료에 대한 설명으로 옳은 것은?',
+f:'<p>갑은 대안 (가)~(다) 중 하나를 편익과 기회비용을 고려하여 합리적으로 선택하였다. 표의 A~C는 각각 명시적 비용, 암묵적 비용, 매몰 비용 중 하나이다.</p><div class="unit">(단위: 원)</div>'+T(['구분','(가)','(나)','(다)'],[['편익','30,000','26,000','㉠'],['A','㉡','18,000','18,000'],['B','12,000','10,000','14,000'],['C','5,000','5,000','5,000'],['순편익','1,000','㉢','㉣']]),
+o:['C는 합리적 선택을 할 때 반드시 고려해야 하는 비용이다.','㉡은 18,000이다.','㉠은 31,000이다.','㉢과 ㉣의 합은 −2,000이다.','(다)를 선택할 경우의 기회비용이 가장 작다.'],a:3,
+e:'<p>모든 대안에서 같은 C가 매몰 비용입니다. (나)의 A 18,000은 (가)의 편익 − B = 30,000 − 12,000과 같으므로 B가 명시적 비용, A가 암묵적 비용입니다.</p><p>(가)의 순편익 1,000 = 30,000 − 12,000 − ㉡이므로 ㉡ = 17,000. ㉡은 (나)의 16,000과 (다)의 (㉠ − 14,000) 중 큰 값이므로 ㉠ = 31,000입니다. ㉢ = 26,000 − 10,000 − 18,000 = −2,000, ㉣ = 31,000 − 14,000 − 18,000 = −1,000이라 합은 −3,000. 기회비용은 (가) 29,000, (나) 28,000, (다) 32,000으로 (다)가 가장 큽니다.</p>'},
+{s:0,t:'다음 자료에 대한 옳은 설명만을 &lt;보기&gt;에서 고른 것은?',
+f:'<p>갑은 영화 한 편을 보려 한다. 영화 관람의 편익은 소요 시간이 0일 때 30,000원이며, 소요 시간이 1시간 늘어날 때마다 4,000원씩 감소한다. 소요 시간은 이동 시간과 관람 시간을 합한 것이다. 갑은 편익과 기회비용만을 고려하여 표의 방법 중 하나를 합리적으로 선택하려 한다.</p>'+T(['관람 방법','소요 시간','요금'],[['영화관 관람','3시간','10,000원'],['OTT 시청','2시간','7,000원'],['무료 상영회','4시간','0원']])+bogi(['갑은 무료 상영회 관람을 선택할 것이다.','OTT 시청 선택의 기회비용은 21,000원이다.','영화관 관람 선택의 암묵적 비용은 무료 상영회 관람 선택의 암묵적 비용보다 크다.','무료 상영회의 소요 시간이 1시간 줄어들면 갑의 선택은 달라진다.']),
+o:CB,a:4,
+e:'<p>편익은 영화관 18,000, OTT 22,000, 상영회 14,000원. 편익 − 요금은 영화관 8,000, OTT 15,000, 상영회 14,000원이므로 갑은 OTT를 선택합니다.</p><p>ㄱ 틀림. ㄴ OTT의 기회비용 = 요금 7,000 + 포기한 최선(상영회) 14,000 = 21,000원, 옳음. ㄷ 영화관과 상영회의 암묵적 비용은 모두 OTT의 15,000원으로 같음. ㄹ 상영회가 3시간이면 편익 18,000원으로 OTT(15,000)보다 커져 선택이 바뀜, 옳음.</p>'},
+{s:0,t:'그림은 학생 갑의 수행 평가 보고서이다. 이에 대한 설명으로 옳은 것은?',
+f:'<p><b>주제: 합리적 의사 결정 사례 탐구</b></p>'+T(['단계','세부 내용'],[['문제 인식','방과 후 동아리 하나 선택'],['선택 대안','밴드, 축구, 코딩'],['평가 기준','편익과 기회비용을 비교하여 순편익이 가장 큰 대안을 선택']])+'<div class="unit">(단위: 만 원)</div>'+T(['구분','밴드','축구','코딩'],[['명시적 비용',4,2,3],['편익',10,7,'㉠'],['기회비용','㉡',9,9]])+'<p>최종 선택: ㉢<br>교사의 평가: 의사 결정 과정과 최종 선택 모두 옳게 작성함</p>',
+o:['㉠은 9이다.','㉡은 10이다.','㉢에는 "밴드"가 들어간다.','축구 선택의 순편익은 양(+)의 값이다.','코딩 선택의 암묵적 비용은 6만 원이다.'],a:5,
+e:'<p>편익 − 명시적 비용은 밴드 6, 축구 5, 코딩 (㉠ − 3)입니다. 축구의 기회비용 9 = 2 + 7이므로 포기한 대안 중 최댓값이 7, 즉 코딩이 7이고 ㉠ = 10입니다. 코딩의 기회비용 = 3 + 6(밴드) = 9로 표와 맞습니다.</p><p>㉡ = 4 + 7 = 11. 순편익은 밴드 −1, 축구 −2, 코딩 1이므로 ㉢은 코딩. 코딩의 암묵적 비용은 포기한 밴드의 6만 원입니다.</p>'},
+
+{s:1,t:'표는 생산 측면에서만 외부 효과가 발생한 X재 시장과 Y재 시장의 상황이다. 이에 대한 설명으로 옳은 것은? (단, X재, Y재는 모두 수요와 공급 법칙을 따름.)',
+f:T(['구분','시장 거래량','사회적 최적 거래량'],[['X재 시장','40개','60개'],['Y재 시장','70개','50개']]),
+o:['X재 시장에서는 외부 불경제가 발생하였다.','X재 생산의 사적 비용이 사회적 비용보다 크다.','Y재 시장에서는 과소 생산의 문제가 나타난다.','X재 생산자에게 세금을 부과하면 외부 효과 문제가 해결된다.','Y재 시장에서는 시장 가격이 사회적 최적 수준의 가격보다 높다.'],a:2,
+e:'<p>X재는 시장 거래량이 최적보다 적으므로 생산 측면 외부 경제(과소 생산)입니다. 사회적 비용이 사적 비용보다 작아서 생산자에게 보조금을 줘야 해결됩니다.</p><p>Y재는 시장 거래량이 최적보다 많으므로 생산 측면 외부 불경제(과다 생산)입니다. 사적 비용이 낮게 잡혀 있어 시장 가격이 최적 가격보다 낮습니다.</p>'},
+{s:1,t:'그림은 소비 측면에서 외부 효과가 발생한 X재 시장 상황이다. 이에 대한 설명으로 옳은 것은? (단, D1과 D2는 각각 사적 편익만을 반영한 수요 곡선, 사회적 편익을 반영한 수요 곡선 중 하나이며, 현재 시장 거래량은 Q1이다.)',
+f:G_ext,
+o:['소비자에게 보조금을 지급하는 정책은 시장 실패 개선에 도움이 될 수 있다.','소비 측면의 외부 불경제가 발생하였다.','D2는 사적 편익만을 반영한 수요 곡선이다.','사회적 최적 거래량은 Q1이다.','예방 접종 시장에서 흔히 나타나는 외부 효과와 반대 방향의 외부 효과이다.'],a:1,
+e:'<p>시장은 사적 편익으로 움직이므로 시장 거래량 Q1을 만드는 D1이 사적 편익 곡선, D2가 사회적 편익 곡선입니다. 사회적 편익이 사적 편익보다 크므로 소비 측면 외부 경제이고, 최적 거래량은 Q2로 과소 소비 상태입니다.</p><p>소비자 보조금으로 수요를 늘리면 개선됩니다. 예방 접종은 소비 측면 외부 경제의 대표 사례라 같은 방향입니다.</p>'},
+{s:1,t:'다음 자료에 대한 분석으로 옳은 것은?',
+f:'<p>그림은 갑국 X재 시장 상황이다. D는 수요 곡선, S는 사적 비용만을 반영한 공급 곡선이며, E는 현재 시장 균형이다. X재 생산에는 1개당 20달러의 오염 비용이 발생하지만 생산자는 이를 부담하지 않는다. 정부는 이를 해결하기 위해 생산자에게 X재 1개당 20달러의 조세를 부과하는 ㉠ 정책을 시행하려 한다.</p>'+G_tax,
+o:['X재 생산의 사적 비용이 사회적 비용보다 크다.','㉠을 시행하면 시장 거래량은 20개 감소한다.','㉠을 시행하면 총 조세 수입은 1,200달러이다.','㉠을 시행하면 총 오염 비용 감소분과 총 조세 수입의 합이 소비자 잉여 감소분과 생산자 잉여 감소분의 합보다 크다.','오염 비용을 과다 추정하여 X재 1개당 40달러의 조세를 부과하면 시장 거래량은 사회적 최적 거래량보다 20개 적다.'],a:4,
+e:'<p>D: P = 120 − Q, S: P = Q, 균형은 60개, 60달러. 사회적 비용 곡선은 P = Q + 20이므로 최적은 50개(소비자 가격 70달러, 생산자 수취 50달러). 사회적 비용이 사적 비용보다 큽니다.</p><p>거래량은 10개 감소, 조세 수입 = 20 × 50 = 1,000달러, 오염 비용 감소 = 20 × 10 = 200달러로 합 1,200달러. 소비자 잉여 1,800 → 1,250, 생산자 잉여 1,800 → 1,250으로 감소분 합은 1,100달러라 4가 옳습니다(차이 100달러는 사라진 사회적 손실). 40달러 조세면 거래량 40개로 최적보다 10개 적습니다.</p>'},
+{s:1,t:'그림은 재화 A, B를 특성에 따라 분류한 것이다. 이에 대한 설명으로 옳은 것은?',
+f:'<div class="flow"><div class="fl"><span class="c">B</span><span class="m">대가를 지불하지 않은 사람의 소비를 막을 수 있는가?</span><span class="c">A</span></div><div class="fl"><span class="y">아니요</span><span></span><span class="y">예</span></div><div class="fl"><span class="c">A</span><span class="m">한 사람의 소비가 다른 사람의 소비를 감소시키지 않는가?</span><span class="c">B</span></div><div class="fl"><span class="y">아니요</span><span></span><span class="y">예</span></div></div>',
+o:['A는 배제성은 있으나 경합성은 없다.','A의 사례로 "국방 서비스"가 있다.','B는 시장에서 사회적 최적 수준보다 많이 공급된다.','B와 달리 A는 주로 정부가 공급한다.','B는 무임승차 문제가 발생할 수 있다.'],a:5,
+e:'<p>A는 배제 가능(배제성 있음)하고 소비가 남의 소비를 줄임(경합성 있음), 즉 사적 재화입니다. B는 배제 불가, 비경합으로 공공재입니다.</p><p>공공재는 대가 없이 누릴 수 있어 무임승차가 생기고, 그래서 시장에서는 과소 공급되어 주로 정부가 공급합니다. 국방은 B의 사례입니다.</p>'},
+{s:1,t:'다음 사례에 대한 옳은 설명만을 &lt;보기&gt;에서 고른 것은?',
+f:'<p>(가) 강 상류의 공장이 폐수를 흘려보내 하류 어민들이 피해를 입었지만, 공장은 아무런 비용을 치르지 않았다.</p><p>(나) 한 기업이 시장을 사실상 홀로 장악한 뒤 공급량을 줄이고 가격을 크게 올렸다.</p><p>(다) 마을 사람 모두가 가로등이 필요하다고 생각하지만, 비용을 내지 않아도 불빛을 누릴 수 있어 아무도 설치하려 하지 않는다.</p>'+bogi(['(가)에서는 사회적 최적 수준보다 과소 생산이 나타난다.','(나)는 공정 거래 관련 법률의 제정과 집행으로 개선할 수 있다.','(다)는 무임승차 문제와 관련이 있다.','(가)~(다)는 모두 정부의 개입 없이 시장 기능으로 해결된다.']),
+o:CB,a:3,
+e:'<p>(가) 생산 측면 외부 불경제로 과다 생산이 나타납니다. (나) 독과점으로 공정 거래법 같은 규제가 해법입니다. (다) 공공재의 무임승차 문제입니다.</p><p>셋 모두 시장 실패라서 시장 기능만으로는 해결되지 않고 정부 개입이 필요합니다.</p>'},
+
+{s:2,t:'그림은 화폐의 흐름으로 나타낸 민간 부문의 경제 순환이다. 이에 대한 설명으로 옳은 것은? (단, A와 B는 서로 다른 경제 주체이다.)',
+f:G_flow,
+o:['(가) 시장이 생산물 시장이라면, A는 기업이다.','(가) 시장이 생산 요소 시장이라면, ㉠은 임금, 지대, 이자 등이다.','A가 이윤 극대화를 추구한다면, B는 (나) 시장에서 생산 요소를 공급한다.','B가 효용 극대화를 추구한다면, A는 (나) 시장에서 생산물을 공급한다.','(나) 시장이 생산물 시장이라면, B는 조세를 부과하는 경제 주체이다.'],a:4,
+e:'<p>화살표는 돈의 흐름입니다. 생산물 시장에 돈을 내는 쪽은 가계(소비 지출), 생산 요소 시장에 돈을 내는 쪽은 기업(임금, 지대, 이자)입니다.</p><p>1 (가)가 생산물 시장이면 A는 가계. 2 (가)가 요소 시장이면 A는 기업, (나)는 생산물 시장이라 ㉠은 기업의 판매 수입. 3 A가 기업이면 B는 가계이고 (나)는 생산물 시장이라 B는 생산물을 구매. 4 B가 가계면 B가 받는 (가)는 요소 시장, A는 기업으로 (나) 생산물 시장에서 공급자, 옳음. 5 민간 부문에는 정부가 없습니다.</p>'},
+{s:2,t:'표는 경제 주체 A~C의 특징을 질문에 따라 나타낸 것이다. 이에 대한 설명으로 옳은 것은? (단, A~C는 각각 가계, 기업, 정부 중 하나이다.)',
+f:T(['질문','A','B','C'],[['생산 요소 시장에서 공급자인가?','예','아니요','아니요'],['이윤 극대화를 추구하는가?','아니요','예','아니요']]),
+o:['A는 생산물 시장에서 공급자 역할을 한다.','B는 효용 극대화를 추구한다.','C는 조세를 바탕으로 공공재를 공급한다.','A와 달리 B는 생산 요소 시장의 공급자이다.','C는 민간 경제 주체에 해당한다.'],a:3,
+e:'<p>생산 요소(노동, 토지, 자본)를 공급하는 것은 가계이므로 A가 가계. 이윤을 추구하는 B가 기업, 나머지 C가 정부입니다.</p><p>가계는 생산물 시장의 수요자이고 효용 극대화를 추구합니다. 정부는 조세를 거둬 공공재를 공급하는 공공 부문 주체입니다.</p>'},
+
+{s:3,t:'국제 분업과 무역에 대한 설명으로 옳은 것은?',f:'',
+o:['국제 분업이 이루어지면 교역에 참여한 국가 중 한 국가만 이익을 얻는다.','국가마다 기후, 지형, 보유 자원 등이 달라 같은 상품이라도 생산비의 차이가 발생한다.','오늘날 무역의 대상은 재화와 자원으로만 한정되어 있다.','특화가 진행될수록 국가 간 무역은 위축된다.','같은 종류의 상품은 어느 국가에서 생산하더라도 생산비가 같다.'],a:2,
+e:'<p>국제 분업은 각 나라가 유리한 것을 특화하여 생산하는 것이고, 특화하여 교역하면 참가국 모두 이익을 얻습니다. 무역이 발달하면 특화가 촉진되고, 특화는 다시 무역을 활성화합니다.</p><p>무역이 필요한 이유는 기후, 지형, 노동, 자본, 기술, 천연자원 등이 국가마다 달라 생산비 차이가 생기기 때문입니다. 오늘날에는 기술, 서비스, 노동, 자본까지 거래 범위가 넓어졌습니다.</p>'},
+{s:3,t:'(가), (나)는 무역 발생에 관한 이론이다. 이에 대한 옳은 설명만을 &lt;보기&gt;에서 고른 것은?',
+f:'<p>(가) 각국이 생산비가 절대적으로 적게 드는 재화의 생산에 특화하여 상호 교환함으로써 무역 참여국 모두에게 이익이 발생한다.</p><p>(나) 다른 국가에 비해 동일한 양 생산의 기회비용이 더 작은 재화의 생산에 특화하여 상호 교환함으로써 무역 참여국 모두에게 이익이 발생한다.</p>'+bogi(['(가)는 한 국가가 두 재화 모두에 절대 우위를 가진 경우에 발생하는 무역을 설명하지 못한다.','(나)에 따르면 한 국가가 두 재화 생산 모두에 비교 우위를 가질 수 있다.','(나)는 자유 무역주의의 이론적 근거가 된다.','(가)는 리카도가 주장한 이론이다.']),
+o:CB,a:2,
+e:'<p>(가)는 애덤 스미스의 절대 우위론, (나)는 리카도의 비교 우위론입니다.</p><p>ㄱ 옳음. 절대 우위론은 한 나라가 두 재화 모두 절대 우위(또는 절대 열위)일 때의 무역을 설명하지 못합니다. ㄴ 틀림. 한 나라가 두 재화 모두 절대 우위는 가질 수 있지만, 두 재화 모두 비교 우위는 가질 수 없습니다. ㄷ 옳음. ㄹ 틀림, (가)는 애덤 스미스입니다.</p>'},
+{s:3,t:'다음 자료에 대한 분석으로 옳은 것은?',
+f:'<p>표는 갑국과 을국이 동일한 양의 노동을 투입하여 최대로 생산할 수 있는 X재와 Y재의 양이다. 양국은 노동만을 생산 요소로 사용하며 생산 가능 곡선은 직선이다.</p><div class="unit">(단위: 개)</div>'+T(['구분','갑국','을국'],[['X재',6,2],['Y재',9,6]]),
+o:['갑국은 X재와 Y재 생산 모두에 비교 우위를 가진다.','을국은 어떤 재화에도 절대 우위가 없으므로 교역을 해도 이익을 얻을 수 없다.','을국의 Y재 1개 생산의 기회비용은 X재 3개이다.','갑국은 Y재, 을국은 X재 생산에 특화해야 양국 모두 이익을 얻는다.','X재 1개당 Y재 2개의 비율로 교환하면 양국 모두 이익을 얻는다.'],a:5,
+e:'<p>같은 노동으로 더 많이 만드는 쪽이 절대 우위이므로 갑국이 두 재화 모두 절대 우위입니다.</p><p>X재 1개 생산의 기회비용은 갑국 Y재 1.5개(9/6), 을국 Y재 3개(6/2). 그래서 갑국은 X재, 을국은 Y재에 비교 우위입니다. 을국의 Y재 1개 기회비용은 X재 1/3개입니다. 양국 모두 이익인 범위는 X재 1개당 Y재 1.5개 초과 3개 미만이라 2개는 포함됩니다. 두 재화 모두 절대 열위인 을국도 비교 우위 재화에 특화하면 이익을 얻습니다.</p>'},
+{s:3,t:'다음 자료에 대한 분석으로 옳은 것은?',
+f:'<p>표는 갑국과 을국이 한 재화만 생산할 경우의 최대 생산 가능량이다. 단, 두 국가의 생산 가능 곡선은 직선이며, 생산 요소는 노동뿐이고, 노동자 수는 각각 1,200명으로 같다.</p><div class="unit">(단위: 개)</div>'+T(['구분','갑국','을국'],[['X재',300,400],['Y재',200,800]]),
+o:['갑국의 X재 1개 생산에 필요한 노동자 수는 3명이다.','을국은 X재 생산에만 절대 우위를 가진다.','갑국의 Y재 1개 생산의 기회비용은 X재 2/3개이다.','X재 생산의 비교 우위는 갑국에, Y재 생산의 비교 우위는 을국에 있다.','X재 1개와 Y재 3개를 교환하는 조건이면 양국 모두 교역에 응한다.'],a:4,
+e:'<p>절대적 생산비(1개에 필요한 노동자 수)는 갑국 X재 4명(1,200/300), Y재 6명, 을국 X재 3명, Y재 1.5명이라 을국이 두 재화 모두 절대 우위입니다.</p><p>X재 1개 기회비용: 갑국 Y재 2/3개(200/300), 을국 Y재 2개(800/400). 그래서 X재는 갑국, Y재는 을국이 비교 우위입니다. 갑국의 Y재 1개 기회비용은 X재 1.5개입니다. 교역 조건은 X재 1개당 Y재 2/3개 초과 2개 미만이어야 하므로 Y재 3개는 을국이 손해라 응하지 않습니다.</p>'},
+{s:3,t:'다음 자료에 대한 분석으로 옳은 것은?',
+f:'<p>표는 노동만을 생산 요소로 사용하여 X재와 Y재만을 생산하는 갑국과 을국의 재화 1개 생산에 필요한 노동자 수이다. 갑국의 노동자는 40명, 을국의 노동자는 60명이며, 양국의 생산 가능 곡선은 직선이다.</p><div class="unit">(단위: 명)</div>'+T(['구분','갑국','을국'],[['X재',2,6],['Y재',4,3]]),
+o:['갑국은 X재와 Y재 생산 모두에 절대 우위가 있다.','을국의 Y재 1개 생산의 기회비용은 X재 2개이다.','갑국이 Y재만 생산하면 최대 20개를 생산할 수 있다.','X재 1개와 Y재 1개를 교환하는 비율로 교역하면 양국 모두 이익을 얻는다.','X재와 Y재의 교환 비율이 1 : 3이면 양국 모두 교역에 응할 것이다.'],a:4,
+e:'<p>절대 우위: X재는 갑국(2명 &lt; 6명), Y재는 을국(3명 &lt; 4명). X재 1개의 기회비용은 갑국 Y재 1/2개(2/4), 을국 Y재 2개(6/3)이므로 갑국은 X재, 을국은 Y재에 비교 우위입니다. 을국의 Y재 1개 기회비용은 X재 1/2개입니다.</p><p>갑국 최대 생산은 X재 20개 또는 Y재 10개. 양국 모두 이익인 범위는 X재 1개당 Y재 1/2개 초과 2개 미만이라 1 : 1은 포함, 1 : 3은 을국이 손해라 응하지 않습니다.</p>'},
+{s:4,t:'그림은 X재와 Y재만 생산하는 갑국의 생산 가능 곡선이다. 이에 대한 설명으로 옳은 것은?',f:G_pb,
+o:['A점은 실현 가능하고 효율적인 생산점이다.','C점은 현재의 생산 요소와 기술로는 실현 불가능한 생산점이다.','B점에서 X재를 1개 더 생산하려면 Y재 1/2개를 포기해야 한다.','갑국의 X재 1개 생산의 기회비용은 X재 생산량이 늘어날수록 커진다.','갑국이 교역을 하더라도 C점에서 소비하는 것은 불가능하다.'],a:2,
+e:'<p>곡선 안쪽 A는 실현 가능하지만 비효율적, 곡선 위 B는 실현 가능하고 효율적, 바깥 C는 실현 불가능한 생산점입니다.</p><p>직선의 기울기가 기회비용이므로 X재 1개의 기회비용은 항상 Y재 2개(40/20)로 일정합니다. 생산은 곡선 바깥에서 못 하지만, 특화 후 교역하면 소비점은 생산 가능 곡선 바깥(C점 같은 곳)이 될 수 있습니다. 이것이 무역의 이익입니다.</p>'},
+{s:4,t:'다음 자료에 대한 분석으로 옳은 것은?',
+f:'<p>사과와 배만 생산하는 갑국과 을국은 비교 우위가 있는 재화 생산에 완전 특화한 뒤, 갑국이 사과 24만 톤을 수출하고 을국으로부터 배 18만 톤을 수입하였다. 교역 전에는 표의 생산량을 그대로 소비하였다. 단, 양국은 직선인 생산 가능 곡선상에서 생산하고, 교역은 거래 비용 없이 양국 간에만 이루어진다.</p><div class="unit">(단위: 만 톤)</div>'+T(['구분','갑국','을국'],[['최대 생산 가능량(사과)',60,40],['최대 생산 가능량(배)',30,40],['교역 전 생산량(사과)',30,20],['교역 전 생산량(배)',15,20]]),
+o:['교역 후 갑국의 사과 소비량은 30만 톤이다.','을국은 교역을 통해 사과 4만 톤, 배 2만 톤만큼 소비가 늘었다.','교역 후 을국의 배 1톤 생산의 기회비용은 사과 3/4톤으로 감소하였다.','갑국의 사과 1톤 소비의 기회비용은 교역 후 감소하였다.','교역 후 배 1톤 소비의 기회비용은 갑국과 을국이 서로 다르다.'],a:2,
+e:'<p>사과 1톤 생산의 기회비용은 갑국 배 1/2톤, 을국 배 1톤이므로 갑국은 사과 60, 을국은 배 40에 특화합니다. 교환 비율은 사과 : 배 = 24 : 18 = 4 : 3.</p><p>교역 후 소비량: 갑국 사과 36, 배 18(이익 +6, +3), 을국 사과 24, 배 22(이익 +4, +2). 생산의 기회비용은 교역 후에도 그대로입니다. 소비의 기회비용은 교환 비율을 따라가므로 갑국의 사과 1톤 소비 기회비용은 배 1/2톤에서 3/4톤으로 커지고, 양국의 배 1톤 소비 기회비용은 모두 사과 4/3톤으로 같아집니다.</p>'},
+{s:4,t:'다음 자료에 대한 옳은 분석만을 &lt;보기&gt;에서 고른 것은?',
+f:'<p>X재와 Y재만 생산하는 갑국과 을국은 비교 우위가 있는 재화만 생산하여 교역하였다. 교역 전 X재 1개 생산의 기회비용은 갑국이 Y재 1/3개, 을국이 Y재 1개이며, 교역은 X재 1개와 Y재 1/2개의 비율로 이루어졌다. 단, 양국의 생산 가능 곡선은 직선이며, 교역은 거래 비용 없이 양국 간에만 이루어진다.</p>'+bogi(['교역 후 갑국의 X재 1개 생산의 기회비용은 Y재 1/2개로 증가한다.','교역 후 갑국의 X재 1개 소비의 기회비용은 증가한다.','교역 후 을국의 X재 1개 소비의 기회비용은 감소한다.','교역 후 Y재 1개 소비의 기회비용은 갑국이 을국보다 크다.']),
+o:CB,a:3,
+e:'<p>생산 측면의 기회비용은 생산 가능 곡선의 기울기라 교역 전후에 변하지 않습니다(ㄱ 틀림).</p><p>소비 측면의 기회비용은 교환 비율이 됩니다. 갑국의 비교 우위 재화인 X재 소비의 기회비용은 Y재 1/3개에서 1/2개로 증가(ㄴ 옳음), 을국의 비교 열위 재화인 X재 소비의 기회비용은 Y재 1개에서 1/2개로 감소(ㄷ 옳음)합니다. 교역 후 양국의 Y재 1개 소비 기회비용은 모두 X재 2개로 같습니다(ㄹ 틀림).</p>'},
+{s:4,t:'다음 자료에 대한 분석으로 옳은 것은?',
+f:'<p>X재와 Y재만을 생산하는 갑국과 을국은 비교 우위가 있는 재화 생산에만 특화하여 교환하였고, 양국 모두 이익을 얻었다. 그림은 갑국의 생산 가능 곡선이며, A점은 교역 후 갑국의 소비점이다. 을국의 X재 1개 생산의 기회비용은 Y재 1/2개이며, 을국은 X재를 최대 80개 생산할 수 있다. 단, 양국은 직선인 생산 가능 곡선상에서 생산하고, 생산된 재화는 전량 소비되며, 교역은 거래 비용 없이 양국 간에만 이루어진다.</p>'+G_ppf,
+o:['X재 1개 생산의 기회비용은 갑국이 을국보다 작다.','갑국은 X재 생산에 절대 우위가 있다.','X재와 Y재가 2 : 3의 비율로 교환되었다.','을국의 교역 후 Y재 소비량은 40개이다.','갑국의 X재 1개 소비의 기회비용은 교역 후가 교역 전보다 크다.'],a:3,
+e:'<p>갑국의 X재 1개 기회비용은 Y재 2개(60/30), 을국은 1/2개라 을국이 X재, 갑국이 Y재에 특화합니다. 최대 생산량을 비교하면 X재는 을국 80개, 갑국 30개라 을국이, Y재는 갑국 60개, 을국 40개라 갑국이 절대 우위입니다.</p><p>갑국은 Y재 60개를 생산해 30개를 X재 20개와 바꿨으므로 교환 비율은 2 : 3(X재 1개 = Y재 1.5개). 을국은 X재 80개 중 20개를 수출해 X재 60개, Y재 30개를 소비합니다. 갑국의 X재 1개 소비 기회비용은 Y재 2개에서 1.5개로 작아졌습니다.</p>'},
+{s:4,t:'다음 자료에 대한 분석으로 옳은 것은?',
+f:'<p>갑국과 을국은 노동만을 사용하여 X재와 Y재만 생산한다. 표는 양국이 노동을 한 재화 생산에 모두 투입했을 때의 시기별 최대 생산 가능량이다. 양국은 직선인 생산 가능 곡선상에서 비교 우위가 있는 재화만 생산하여 양국 모두 이익이 발생하는 범위 내에서 t기와 t+1기에 교역하였고, 두 시기 모두 갑국은 X재만 생산하였다. 단, 교역은 거래 비용 없이 양국 간에만 이루어진다.</p><div class="unit">(단위: 개)</div>'+T(['구분','t기 X재','t기 Y재','t+1기 X재','t+1기 Y재'],[['갑국',60,30,60,60],['을국',20,40,20,'(가)']]),
+o:['(가)는 20보다 작다.','t기에 을국은 X재와 Y재 생산 모두에 절대 우위를 가진다.','t+1기에 갑국의 X재 1개 생산의 기회비용은 t기보다 작다.','t+1기에 X재와 Y재의 1 : 1 교환 비율은 양국 모두 이익이 발생하는 범위에 포함된다.','t기에 양국 모두 이익이 발생하는 교환 비율은 X재 1개당 Y재 1/2개 초과 2개 미만이다.'],a:5,
+e:'<p>t기 X재 1개 기회비용: 갑국 Y재 1/2개, 을국 Y재 2개. 그래서 t기 범위는 1/2개 초과 2개 미만이고, 절대 우위는 X재 갑국, Y재 을국입니다.</p><p>t+1기 갑국의 X재 기회비용은 Y재 1개로 커졌습니다. 그래도 갑국이 X재를 생산했으므로 을국의 기회비용 (가)/20이 1보다 커야 해서 (가) &gt; 20. 범위는 Y재 1개 초과이므로 1 : 1은 갑국에 이익이 없어 포함되지 않습니다.</p>'},
+{s:5,t:'다음 자료에 대한 분석으로 옳은 것은?',
+f:'<p>그림은 t기에 자유 무역을 하고 있던 갑국의 X재 시장이다. 갑국은 국제 가격 20달러에 X재를 무제한 수입할 수 있다. t+1기에 갑국 정부는 국내 생산자를 보호하기 위해 수입되는 X재 1개당 10달러의 관세를 부과하였다. 단, 갑국에서 생산된 X재는 전량 국내 시장에서 판매되고, 국제 가격, 국내 수요와 국내 공급은 변동이 없다.</p>'+G_tar,
+o:['t기에 X재 수입량은 40만 개이다.','t+1기에 갑국 정부의 X재 관세 수입은 400만 달러이다.','t+1기에 X재 국내 소비량은 80만 개이다.','X재 국내 소비자 잉여는 t+1기가 t기보다 크다.','X재 국내 생산자의 판매 수입은 t+1기가 t기보다 적다.'],a:2,
+e:'<p>t기(20달러): 국내 소비 80만 개, 국내 생산 20만 개, 수입 60만 개. t+1기(30달러): 소비 70만 개, 생산 30만 개, 수입 40만 개.</p><p>관세 수입 = 10달러 × 40만 개 = 400만 달러. 가격이 오르고 소비가 줄어 소비자 잉여는 감소합니다. 생산자 판매 수입은 20 × 20만 = 400만 달러에서 30 × 30만 = 900만 달러로 늘었습니다.</p>'},
+{s:5,t:'다음 정책이 미치는 영향으로 옳은 것만을 &lt;보기&gt;에서 고른 것은?',
+f:'<p>갑국 정부는 국내 X재 생산자를 보호하기 위해 수입되는 X재에 관세를 부과하였다. 단, 갑국은 국제 가격에 영향을 주지 못하며, 관세 부과 후에도 X재를 일부 수입한다.</p>'+bogi(['국내 X재 가격이 상승한다.','X재 수입량이 감소한다.','국내 소비자가 선택할 수 있는 X재의 폭이 넓어진다.','국내 X재 생산자의 잉여가 감소한다.']),
+o:CB,a:1,
+e:'<p>관세만큼 국내 가격이 오르면(ㄱ) 국내 소비는 줄고 국내 생산은 늘어 수입량이 감소합니다(ㄴ). 수입품이 줄어 소비자의 선택 폭은 좁아지고(ㄷ 틀림), 더 높은 가격에 더 많이 팔게 된 국내 생산자의 잉여는 증가합니다(ㄹ 틀림).</p>'},
+{s:5,t:'자유 무역 정책에 대한 옳은 설명만을 &lt;보기&gt;에서 고른 것은?',f:bogi(['수출과 수입이 늘어나 국내 경제의 대외 의존도를 낮추므로 국제 원자재 가격 변화의 영향이 줄어든다.','상품을 판매하는 시장이 전 세계로 확대되어 대량 생산에 따른 규모의 경제를 실현할 수 있다.','경쟁력이 낮은 국내 개인, 기업, 산업에는 불이익을 초래할 수 있다.','선진국과 개발도상국 사이에 무역의 이익이 항상 고르게 배분된다.']),
+o:CB,a:3,
+e:'<p>자유 무역의 효과: 다양한 상품을 낮은 가격에 소비, 국내 기업의 생산성과 효율성 향상과 고용 창출, 규모의 경제 실현(생산비 절감), 기술 이전 효과(ㄴ 옳음).</p><p>한계: 경쟁력이 낮은 쪽의 불이익(ㄷ 옳음), 선진국과 개발도상국, 공업국과 농업국 사이 이익의 불균등한 분배(ㄹ 틀림), 대외 의존도가 높아져 해외 원자재 가격 같은 국제 경제 변화에 크게 흔들림(ㄱ 틀림).</p>'}
+];
+
+const KEY='econ-omr-v2';
+let ans={},tab='all';
+try{ans=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ans={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+function render(){
+  const done=Q.filter((q,i)=>ans[i]).length, right=Q.filter((q,i)=>ans[i]===q.a).length;
+  $('sc').textContent=right+' / '+Q.length;
+  $('sc2').textContent=done?`푼 문항 ${done}개 중 ${right}개 정답`:'아직 푼 문항이 없어요';
+  $('omr').innerHTML=Q.map((q,i)=>`<button class="row" data-go="${i}" aria-label="${i+1}번 문항으로"><span class="n">${i+1}</span>${[1,2,3,4,5].map(k=>`<span class="bub${ans[i]===k?' f':''}${ans[i]&&ans[i]!==q.a&&q.a===k?' r':''}">${k}</span>`).join('')}</button>`).join('');
+  $('tabs').innerHTML=[['all','전체',Q.length,done]].concat(SEC.map((s,k)=>{const qs=Q.filter(q=>q.s===k);return[String(k),(k+1)+'. '+s,qs.length,Q.filter((q,i)=>q.s===k&&ans[i]).length]})).map(([id,n,t,d])=>`<button class="tab" data-tab="${id}" aria-pressed="${tab===id}">${n}<small>${d}/${t}</small></button>`).join('');
+  let h='',last=-1;
+  Q.forEach((q,i)=>{
+    if(tab!=='all'&&String(q.s)!==tab)return;
+    if(q.s!==last){last=q.s;h+=`<h2 class="sec">${q.s+1}. ${SEC[q.s]}</h2><p class="secnote">${SECN[q.s]}</p>`;}
+    const a=ans[i];
+    h+=`<article class="q" id="q${i}"><div class="stem"><span class="no">${i+1}.</span><span>${q.t}</span></div>${q.f?'<div class="box">'+q.f+'</div>':''}<div class="opts">${q.o.map((x,j)=>{const k=j+1;let c='';if(a){if(k===q.a)c=' ok';else if(k===a)c=' no';}return`<button class="opt${c}" data-q="${i}" data-k="${k}"${a?' disabled':''}><b>${k}.</b><span>${x}</span></button>`}).join('')}</div>${a?`<div class="exp"><h4>${a===q.a?'<span class="g">정답!</span>':'<span class="x">오답</span>'} 정답은 ${q.a}번 (${q.a}. ${q.o[q.a-1]})</h4>${q.e}<button class="btn" data-redo="${i}">이 문항 다시 풀기</button></div>`:''}</article>`;
+  });
+  $('list').innerHTML=h;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.k){ans[b.dataset.q]=+b.dataset.k;save();render();}
+  else if(b.dataset.redo){delete ans[b.dataset.redo];save();render();document.getElementById('q'+b.dataset.redo).scrollIntoView({block:'start'});}
+  else if(b.dataset.tab){tab=b.dataset.tab;render();}
+  else if(b.dataset.go){const i=+b.dataset.go;if(tab!=='all'&&String(Q[i].s)!==tab){tab='all';render();}document.getElementById('q'+i).scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(b.id==='reset'){if(b.dataset.arm){ans={};save();delete b.dataset.arm;b.textContent='기록 모두 지우기';render();}else{b.dataset.arm=1;b.textContent='한 번 더 누르면 모두 지워져요';}}
+});
+render();
+}
+</script>
+</body>
+</html>
